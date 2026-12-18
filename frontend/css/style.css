@@ -85,6 +85,7 @@ body {
 
 .gradient-purple {
   background: linear-gradient(90deg, #c084fc, #a855f7, #e9d5ff);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
