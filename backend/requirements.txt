@@ -9,3 +9,5 @@ httpx
 requests
 
 python-jose[cryptography]
+
+pwdlib[argon2]
