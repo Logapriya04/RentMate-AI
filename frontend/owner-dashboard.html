@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard — RentMate AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/fx.css" />
+</head>
+<body class="dash-body">
+  <!-- Ambient Sprinkles & Corner Trees -->
+  <div class="sprinkles-layer"></div>
+  <svg class="corner-tree top-right" viewBox="0 0 200 200" fill="none">
+    <path d="M200 0C160 25 130 65 120 120C95 85 65 70 25 65C70 40 125 20 200 0Z" fill="#22c55e"/>
+    <path d="M200 0C170 60 155 110 155 170C125 135 100 105 70 95C110 60 150 30 200 0Z" fill="#15803d"/>
+  </svg>
+  <svg class="corner-tree bottom-left" viewBox="0 0 200 200" fill="none">
+    <path d="M200 0C160 25 130 65 120 120C95 85 65 70 25 65C70 40 125 20 200 0Z" fill="#22c55e"/>
+    <path d="M200 0C170 60 155 110 155 170C125 135 100 105 70 95C110 60 150 30 200 0Z" fill="#166534"/>
+  </svg>
+
+  <div class="dash-shell">
+    <!-- Unique Floating Pill Navbar -->
+    <header class="dash-navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>RentMate <strong class="accent-purple">AI</strong></span>
+      </a>
+
+      <nav class="pill-nav-links">
+        <button class="side-link active" data-section="overview"><i class="fa-solid fa-compass"></i> Explore</button>
+        <button class="side-link" data-section="properties"><i class="fa-solid fa-building"></i> Properties</button>
+        <button class="side-link" data-section="tenants"><i class="fa-solid fa-users"></i> Tenants</button>
+        <button class="side-link" data-section="payments"><i class="fa-solid fa-indian-rupee-sign"></i> Rent</button>
+        <button class="side-link" data-section="agreements"><i class="fa-solid fa-file-pdf"></i> Agreements</button>
+        <button class="side-link" data-section="complaints"><i class="fa-solid fa-wrench"></i> Complaints</button>
+        <button class="side-link" data-section="notifications"><i class="fa-solid fa-bell"></i> Alerts</button>
+      </nav>
+
+      <div class="dash-nav-right">
+        <span class="role-badge">Owner</span>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <!-- Page Title Banner -->
+    <div class="dash-hero-bar glass-card">
+      <div>
+        <h2 id="pageTitle">Explore</h2>
+        <p class="dash-sub" id="userGreeting">Welcome back</p>
+      </div>
+      <span class="pill-badge small"><i class="fa-solid fa-sparkles"></i> Smart Property Command</span>
+    </div>
+
+    <!-- Explore / Overview -->
+    <section id="overview" class="dash-section active">
+      <div class="dash-stats-grid">
+        <div class="dash-stat glass-card"><i class="fa-solid fa-building accent-purple"></i><div><h3 id="statProperties">0</h3><p>Properties</p></div></div>
+        <div class="dash-stat glass-card"><i class="fa-solid fa-users accent-purple"></i><div><h3 id="statTenants">0</h3><p>Tenants</p></div></div>
+        <div class="dash-stat glass-card"><i class="fa-solid fa-indian-rupee-sign accent-purple"></i><div><h3 id="statPayments">₹0</h3><p>Rent Collected</p></div></div>
+        <div class="dash-stat glass-card"><i class="fa-solid fa-wrench accent-purple"></i><div><h3 id="statComplaints">0</h3><p>Open Complaints</p></div></div>
+      </div>
+
+      <div class="explore-grid">
+        <div class="explore-card glass-card" onclick="document.querySelector('[data-section=properties]').click()">
+          <div class="explore-icon"><i class="fa-solid fa-house-medical"></i></div>
+          <h4>Add New Property</h4>
+          <p class="muted-text">List your villa, apartment or PG with rent details.</p>
+        </div>
+        <div class="explore-card glass-card" onclick="document.querySelector('[data-section=tenants]').click()">
+          <div class="explore-icon"><i class="fa-solid fa-user-plus"></i></div>
+          <h4>Manage Tenants</h4>
+          <p class="muted-text">Onboard tenants and keep contact info handy.</p>
+        </div>
+        <div class="explore-card glass-card" onclick="document.querySelector('[data-section=agreements]').click()">
+          <div class="explore-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h4>AI Agreement Scan</h4>
+          <p class="muted-text">Upload PDFs and let Groq AI summarize clauses.</p>
+        </div>
+        <div class="explore-card glass-card" onclick="document.querySelector('[data-section=payments]').click()">
+          <div class="explore-icon"><i class="fa-solid fa-receipt"></i></div>
+          <h4>Track Pending Rent</h4>
+          <p class="muted-text">Record payments and check upcoming dues.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="properties" class="dash-section">
+      <div class="dash-panel glass-card">
+        <h3>Add Property</h3>
+        <form id="propertyForm" class="dash-form-grid">
+          <input id="propTitle" placeholder="Property Title" required />
+          <input id="propLocation" placeholder="Location" required />
+          <input id="propRent" type="number" placeholder="Monthly Rent (₹)" required />
+          <button class="btn btn-cream" type="submit">Add Property</button>
+        </form>
+        <p id="propStatus" class="status-msg"></p>
+      </div>
+      <div class="dash-panel glass-card"><h3>My Properties</h3><div id="propertyList" class="list-container"></div></div>
+    </section>
+
+    <section id="tenants" class="dash-section">
+      <div class="dash-panel glass-card">
+        <h3>Add Tenant</h3>
+        <form id="tenantForm" class="dash-form-grid">
+          <input id="tenantName" placeholder="Full Name" required />
+          <input id="tenantEmail" type="email" placeholder="Email" required />
+          <input id="tenantPhone" placeholder="Phone" />
+          <button class="btn btn-cream" type="submit">Add Tenant</button>
+        </form>
+        <p id="tenantMsg" class="status-msg"></p>
+      </div>
+      <div class="dash-panel glass-card"><h3>Tenants List</h3><div id="tenantList" class="list-container"></div></div>
+    </section>
+
+    <section id="payments" class="dash-section">
+      <div class="dash-panel glass-card">
+        <h3>Record Payment</h3>
+        <form id="paymentForm" class="dash-form-grid">
+          <input id="payMonth" placeholder="Month (e.g. Dec 2026)" required />
+          <input id="payAmount" type="number" placeholder="Amount (₹)" required />
+          <select id="payStatus"><option value="paid">Paid</option><option value="pending">Pending</option></select>
+          <button class="btn btn-cream" type="submit">Record</button>
+        </form>
+        <p id="payMsg" class="status-msg"></p>
+      </div>
+      <div class="dash-panel glass-card"><h3>Pending Rent</h3><div id="pendingList" class="list-container"></div></div>
+      <div class="dash-panel glass-card"><h3>Payment History</h3><div id="paymentList" class="list-container"></div></div>
+    </section>
+
+    <section id="agreements" class="dash-section">
+      <div class="dash-panel glass-card">
+        <h3>Upload &amp; Analyze Agreement (PDF)</h3>
+        <form id="dashUploadForm" class="dash-form-grid">
+          <input id="dashAgreementFile" type="file" accept=".pdf" required />
+          <button class="btn btn-cream" type="submit">Upload &amp; Analyze</button>
+        </form>
+        <div id="dashUploadResult" class="analysis-result"></div>
+      </div>
+      <div class="dash-panel glass-card"><h3>Saved Agreements</h3><div id="agreementList" class="list-container"></div></div>
+    </section>
+
+    <section id="complaints" class="dash-section">
+      <div class="dash-panel glass-card"><h3>Tenant Complaints</h3><div id="complaintList" class="list-container"></div></div>
+    </section>
+
+    <section id="notifications" class="dash-section">
+      <div class="dash-panel glass-card"><h3>Notifications</h3><div id="notificationList" class="list-container"></div></div>
+    </section>
+  </div>
+
+  <!-- Floating AI Chatbot Corner Icon & Drawer -->
+  <button class="ai-fab" id="aiFab" title="Ask RentMate AI" onclick="document.getElementById('aiDrawer').classList.toggle('open')">
+    <i class="fa-solid fa-robot"></i>
+  </button>
+
+  <div class="ai-drawer" id="aiDrawer">
+    <div class="ai-drawer-head">
+      <h4><i class="fa-solid fa-robot accent-purple"></i> RentMate AI</h4>
+      <button class="ai-close" onclick="document.getElementById('aiDrawer').classList.remove('open')">&times;</button>
+    </div>
+    <div id="dashChatBox" class="chat-box dash-chat-box">
+      <div class="chat-msg bot">Vanakkam! Ask me about your properties, pending rent, or complaints.</div>
+    </div>
+    <form id="dashChatForm" class="chat-input-row">
+      <input id="dashChatInput" placeholder="Ask anything..." required />
+      <button class="btn btn-cream btn-sm" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/owner-dashboard.js"></script>
+  <script src="js/fx.js"></script>
+</body>
+</html>
