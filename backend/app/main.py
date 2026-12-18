@@ -35,13 +35,12 @@ app = FastAPI(
     version="1.0.0",
 )
 
-frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5500")
+from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://127.0.0.1:8080",
-        "http://localhost:8080",
+        "https://rentmates-ai-1.onrender.com",
         "http://127.0.0.1:5500",
         "http://localhost:5500",
     ],
