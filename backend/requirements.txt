@@ -11,3 +11,6 @@ requests
 python-jose[cryptography]
 
 pwdlib[argon2]
+
+groq
+pymupdf
